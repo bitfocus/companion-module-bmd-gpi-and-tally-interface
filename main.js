@@ -57,6 +57,7 @@ class BmdGPIAndTallyControll extends InstanceBase {
 			{
 				type: 'static-text',
 				id: 'emulateWarning',
+				isVisibleExpression: '$(options:emulate)',
 				label: 'Warning: possible port collision',
 				value:
 					"Companion's built-in Videohub emulation (for Videohub panels) and Blackmagic Videohub Server also listen on port 9990. If either is enabled on this computer, set a different emulated port below, or the emulation here will fail to start.",
@@ -65,6 +66,7 @@ class BmdGPIAndTallyControll extends InstanceBase {
 			{
 				type: 'number',
 				id: 'port',
+				isVisibleExpression: '$(options:emulate)',
 				label: 'Emulated Videohub port',
 				tooltip:
 					"Companion's built-in Videohub emulation and Blackmagic Videohub Server also use 9990, pick another port when either runs on this computer",
@@ -76,6 +78,7 @@ class BmdGPIAndTallyControll extends InstanceBase {
 			{
 				type: 'checkbox',
 				id: 'autoconfigure',
+				isVisibleExpression: '$(options:emulate)',
 				label: 'Auto-configure the interface on connect',
 				tooltip: 'Points the interface at this Companion and maps all GPIs and tally outputs onto the emulated Videohub',
 				width: 12,
