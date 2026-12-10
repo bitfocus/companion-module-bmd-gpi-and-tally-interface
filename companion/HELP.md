@@ -12,7 +12,7 @@ With **Emulate a Videohub** enabled, Companion pretends to be the Videohub route
 Setup:
 
 1. Connect the interface over **USB** and open Videohub Hardware Panel Setup. If the interface was set up for an ATEM, it offers to reconfigure it as a Videohub client: choose Yes and wait for it to finish. This can't be done over the network.
-2. Enter the interface's IP as **Target IP** and enable **Emulate a Videohub**. If Blackmagic's Videohub software is installed on this computer, its server already uses port 9990, so set **Emulated Videohub port** to a free port such as 9992.
+2. Enter the interface's IP as **Target IP** and enable **Emulate a Videohub** (it is off by default). Port 9990 may already be taken: Companion's own built-in Videohub emulation (for Videohub panels) listens there when enabled, and so does Blackmagic's Videohub Server when it is installed on this computer. If either runs, set **Emulated Videohub port** to a free port such as 9992, or the emulation fails to start with a port-in-use error.
 3. Keep **Auto-configure the interface on connect** ticked. Whenever the module connects to the interface, it points the interface at this Companion and port, sets GPI _n_ to input _n_ → output _n_ in momentary mode, and GPO _n_ to input _n_ → output _8 + n_.
 
 Without a Target IP, do the same by hand in Videohub Hardware Panel Setup, with GPO match off. The interface then connects to port 9990, so leave the emulated port at 9990.
